@@ -102,3 +102,30 @@ document.addEventListener('DOMContentLoaded', function() {
         footerLogo.src = savedLogo;
     }
 });
+
+
+// loads the carrds 
+
+document.addEventListener("DOMContentLoaded", () => {
+    // Slide in all sections on page load
+    const heroSection = document.querySelector("section");
+    heroSection.classList.add("animate-left", "active");
+
+    // Animate other sections
+    const animatedItems = document.querySelectorAll("section, .glassmorphism");
+    animatedItems.forEach(el => el.classList.add("animate-up"));
+
+    // Scroll Observer
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target); // Animate once
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    animatedItems.forEach(el => observer.observe(el));
+});
